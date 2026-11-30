@@ -3,6 +3,11 @@ import { describe, expect, it, vi } from "vitest";
 import { CONNECT_MODEL_ANSWERS, friendlyModelError, inferenceProblem, isNoUsableModelError, NO_MODEL_SETUP, NO_MODELS_ONBOARDING, openConnectModel } from "./connect-model";
 
 describe("no usable model copy", () => {
+  it("maps the engine's unconfigured-agent-model error to the connect-model recovery", () => {
+    const error = "No agent model is configured. Run `branch onboard` first.";
+    expect(friendlyModelError(error)).toBe("Connect a model to get answers");
+  });
+
   it("maps engine failures to the same words, never the raw error", () => {
     expect(isNoUsableModelError('No API key found for provider "openai".')).toBe(true);
     expect(isNoUsableModelError("401 Missing bearer or basic authentication in header")).toBe(true);
