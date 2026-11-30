@@ -7,7 +7,7 @@ export const NO_MODELS_ONBOARDING = "No models on this computer yet. Connect a m
 
 /** Engine failures that mean no usable model, never shown as raw errors. */
 const NO_USABLE_MODEL =
-  /No API key (?:found|resolved) for provider|Missing bearer or basic authentication|no usable model account|CodexNotInstalled|Install and sign in to Codex|could not verify a usable inference route|requires working inference|No model is set up|isn['’]t ready on this computer yet/i;
+  /No API key (?:found|resolved) for provider|Missing bearer or basic authentication|no usable model account|CodexNotInstalled|Install and sign in to Codex|could not verify a usable inference route|requires working inference|No agent model is configured|No model is set up|isn['’]t ready on this computer yet/i;
 
 export function isNoUsableModelError(message: string): boolean {
   return message.includes(CONNECT_MODEL_ANSWERS) || NO_USABLE_MODEL.test(message);
